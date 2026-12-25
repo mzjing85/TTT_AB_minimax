@@ -74,15 +74,15 @@ def curr_node_score2(position, num_moves, player):
         return (1/num_moves) 
     else:
 
-        # check if black wins, return 0 if so
+        # check if black wins, return a negative score if so
         for row in position:
-            if sum(row) == 3: return 0
+            if sum(row) == 3: return -1/num_moves
 
         for col in zip(*position):
-            if sum(col) == 3: return 0
+            if sum(col) == 3: return -1/num_moves
 
-        if sum(list(position[i][i] for i in range(0, len(position), 1))) == 3: return 0
-        if sum(list(position[2-i][i] for i in range(0, len(position), 1))) == 3: return 0
+        if sum(position[i][i] for i in range(3)) == 3: return -1/num_moves
+        if sum(position[2-i][i] for i in range(3)) == 3: return -1/num_moves
 
         
         total = 0
